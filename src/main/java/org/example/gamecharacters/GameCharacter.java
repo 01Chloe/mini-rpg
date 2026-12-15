@@ -15,16 +15,18 @@ public abstract class GameCharacter {
 
     public abstract int randomDamage();
 
-    public void attack(GameCharacter target) {
+    public int attack(GameCharacter target) {
         if (!isAlive()) {
             throw new IllegalStateException(name + " est mort et ne peut pas attaquer");
         }
-        target.takeDamage(randomDamage());
+        int damage = randomDamage();
+        target.takeDamage(damage);
+        return damage;
     }
 
     public void takeDamage(int damage) {
         if (damage < 0) {
-            throw new IllegalArgumentException("les dégâts ne peuvent pas être négatifs : " + damage);
+            throw new IllegalArgumentException("Les dégâts ne peuvent pas être négatifs : " + damage);
         }
         hp = Math.max(0, hp - damage);
     }

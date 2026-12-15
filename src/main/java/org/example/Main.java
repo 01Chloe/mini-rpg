@@ -12,12 +12,12 @@ public class Main {
         GameCharacter monster = new Goblin(150, 10, "Goblin");
 
         while (hero.isAlive() && monster.isAlive()) {
-            hero.attack(monster);
-            System.out.println(hero.getName() + " attaque " + monster);
+            int monsterDamage = hero.attack(monster);
+            System.out.println(hero.getName() + " attaque " + monster + ". Il perd " + monsterDamage + " PV");
 
             if (monster.isAlive()) {
-                monster.attack(hero);
-                System.out.println(monster.getName() + " attaque " + hero);
+                int heroDamage = monster.attack(hero);
+                System.out.println(monster.getName() + " attaque " + hero + ". Il perd " + heroDamage + " PV");
             }
         }
 
