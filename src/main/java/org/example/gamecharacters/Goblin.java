@@ -9,6 +9,7 @@ public class Goblin extends GameCharacter {
         super(maxHp, strength, name);
     }
 
+    // 0% - 100%
     @Override
     public int randomDamage() {
         return random.nextInt(getStrength() + 1);

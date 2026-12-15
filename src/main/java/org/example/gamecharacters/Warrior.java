@@ -9,6 +9,7 @@ public class Warrior extends GameCharacter {
         super(maxHp, strength, name);
     }
 
+    // 30% - 100%
     @Override
     public int randomDamage() {
         int min = getStrength() * 30 / 100;
