@@ -5,8 +5,6 @@ import org.example.gamecharacters.GameCharacter;
 import org.example.gamecharacters.Goblin;
 import org.example.gamecharacters.Warrior;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         GameCharacter hero = new Warrior(150, 10, "Warrior");

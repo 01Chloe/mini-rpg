@@ -2,9 +2,13 @@ package org.example.battle;
 
 import org.example.gamecharacters.GameCharacter;
 
+import java.util.Random;
+
 public class Battle {
     private final GameCharacter hero;
     private final GameCharacter monster;
+    private final Random random = new Random();
+    private boolean heroTurn = random.nextBoolean();
 
     public Battle(GameCharacter hero, GameCharacter monster) {
         this.hero = hero;
@@ -13,15 +17,19 @@ public class Battle {
 
     public void startBattle() {
         while (hero.isAlive() && monster.isAlive()) {
-            int damageToMonster = hero.attack(monster);
-            System.out.println(hero.getName() + " inflige " + damageToMonster + " dégâts à " + monster);
-
-            if (monster.isAlive()) {
-                int damageToHero = monster.attack(hero);
-                System.out.println(monster.getName() + " inflige " + damageToHero + " dégâts à " + hero);
+            if (heroTurn) {
+                playTurn(hero, monster);
+            } else {
+                playTurn(monster, hero);
             }
+            heroTurn = !heroTurn;
         }
 
-        System.out.println(hero.isAlive() ? "Victoire" : "Défaite");
+        System.out.println(hero.isAlive() ? "Victoire de Warrior" : "Défaite de Warrior");
+    }
+
+    private void playTurn(GameCharacter actor, GameCharacter opponent) {
+        int damage = actor.attack(opponent);
+        System.out.println(actor.getName() + " inflige " + damage + " dégâts à " + opponent);
     }
 }
